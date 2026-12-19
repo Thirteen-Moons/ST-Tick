@@ -1,0 +1,279 @@
+<!--
+  Copyright (c) 2026 Thirteen-Moons
+  Licensed under AGPL-3.0; see LICENSE for full terms
+  Derivative works must retain attribution to Thirteen-Moons
+  v1.1.0
+-->
+
+<!-- ST-Tick 设置面板。由 renderExtensionTemplateAsync('third-party/ST-Tick', 'settings') 加载。
+     注意：模板会被酒馆做宏替换，所有 {{...}} 字面量必须用 &#123; &#125; 实体书写。 -->
+<div id="sttick_settings" class="sttick-root">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>主动消息</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down-1x"></div>
+        </div>
+        <div class="inline-drawer-content">
+
+            <!-- 1. 启用插件 -->
+            <div class="sttick-section">
+                <label class="sttick-row sttick-row-between">
+                    <span>启用插件</span>
+                    <input type="checkbox" id="sttick_enabled" />
+                </label>
+            </div>
+
+            <!-- 2. 配置管理 -->
+            <div class="sttick-section">
+                <div class="sttick-section-title"><i class="fa-solid fa-gear"></i>配置管理</div>
+                <select id="sttick_profile_select" class="text_pole sttick-profile-select"></select>
+                <div class="sttick-profile-row">
+                    <div class="sttick-icon-btns">
+                        <button id="sttick_profile_save" class="sttick-icon-btn" title="保存当前配置的全部设置"><i class="fa-solid fa-floppy-disk"></i></button>
+                        <button id="sttick_profile_new" class="sttick-icon-btn" title="以当前配置为副本新建，并绑定当前聊天"><i class="fa-solid fa-plus"></i></button>
+                        <button id="sttick_profile_rename" class="sttick-icon-btn" title="重命名当前配置"><i class="fa-solid fa-pen"></i></button>
+                        <button id="sttick_profile_delete" class="sttick-icon-btn" title="删除当前配置（默认配置不可删除）"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <div class="sttick-note">切换配置只影响当前聊天，改具体设置会同步影响所有使用这套配置的聊天。<br />想给当前聊天单独更改设置，且不影响其他聊天，请按＋复制再更改；未打开聊天时编辑的是默认配置。</div>
+            </div>
+
+            <!-- 3. 时间信息注入设置 -->
+            <div class="sttick-section">
+                <div class="sttick-section-title"><i class="fa-solid fa-clock"></i>时间信息注入设置</div>
+                <div class="sttick-note">在预设 / 世界书 / 角色卡任意位置引用 &#123;&#123;now&#125;&#125;，勾选哪几段就注入哪几段，段间用 - 连接。</div>
+                <div class="sttick-seg-list">
+                    <label class="sttick-row"><input type="checkbox" class="sttick-now-seg" data-key="nowDate" /><span>日期</span></label>
+                    <label class="sttick-row"><input type="checkbox" class="sttick-now-seg" data-key="nowHoliday" /><span>节日<span class="sttick-mini">（当天显示节日名，非节日显示周几）</span></span></label>
+                    <label class="sttick-row"><input type="checkbox" class="sttick-now-seg" data-key="nowPeriod" /><span>时段<span class="sttick-mini">（深夜/凌晨/早晨/上午/中午/下午/傍晚/夜晚）</span></span></label>
+                    <label class="sttick-row"><input type="checkbox" class="sttick-now-seg" data-key="nowTime" /><span>具体时间</span></label>
+                </div>
+                <div class="sttick-preview">当前预览：<span id="sttick_now_preview"></span></div>
+            </div>
+
+            <!-- 4. 主动消息设置 -->
+            <div class="sttick-section inline-drawer">
+                <div class="inline-drawer-toggle sttick-section-title">
+                    <i class="fa-solid fa-bell"></i>主动消息设置
+                    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down-1x"></div>
+                </div>
+                <div class="inline-drawer-content">
+
+                    <!-- 4.1 主动消息角色范围 -->
+                    <div class="sttick-sub-title">主动消息角色范围</div>
+                    <div class="sttick-char-row">
+                        <span class="sttick-char-label">角色名</span>
+                        <div class="sttick-msd">
+                            <button type="button" id="sttick_char_msdbtn" class="text_pole sttick-msd-btn">
+                                <span id="sttick_char_msdlabel">未选择（不生效）</span>
+                                <i class="fa-solid fa-caret-down"></i>
+                            </button>
+                            <div id="sttick_char_msdpanel" class="sttick-msd-panel"></div>
+                        </div>
+                    </div>
+                    <div class="sttick-note sttick-note-gap">不勾选任何角色则主动消息一律不生效。</div>
+
+                    <hr class="sysHR" />
+
+                    <!-- 4.2 主动消息设置 -->
+                    <div class="sttick-sub-title">主动消息设置</div>
+                    <label class="sttick-row sttick-row-between">
+                        <span>闲置自动消息</span>
+                        <input type="checkbox" id="sttick_idle_enabled" />
+                    </label>
+                    <div class="sttick-note">总开关：关闭后首条与追加均不发送，纪念日不受影响。</div>
+                    <label class="sttick-row sttick-row-between">
+                        <span>将提示词保留在对话中</span>
+                        <input type="checkbox" id="sttick_idle_keep" />
+                    </label>
+                    <div class="sttick-note">开启后，首条（日/夜）与追加的提示词会作为淡色小字系统消息写入聊天，便于模型理解上下文。</div>
+
+                    <hr class="sysHR" />
+
+                    <div class="sttick-form-grid">
+                        <span class="sttick-field-label sttick-grid-full">闲置阈值</span>
+                        <div class="sttick-tiers">
+                            <div class="sttick-daynight-row">
+                                <span class="sttick-tier-label">日</span>
+                                <input id="sttick_idle_day_value" class="text_pole sttick-num" type="number" min="1" />
+                                <select id="sttick_idle_day_unit" class="text_pole sttick-unit">
+                                    <option value="minutes">分钟</option>
+                                    <option value="hours">小时</option>
+                                    <option value="days">天</option>
+                                </select>
+                                <input id="sttick_idle_day_enabled" type="checkbox" title="启用日阈值" />
+                            </div>
+                            <div class="sttick-daynight-row">
+                                <span class="sttick-tier-label">夜</span>
+                                <input id="sttick_idle_night_value" class="text_pole sttick-num" type="number" min="1" />
+                                <select id="sttick_idle_night_unit" class="text_pole sttick-unit">
+                                    <option value="minutes">分钟</option>
+                                    <option value="hours">小时</option>
+                                    <option value="days">天</option>
+                                </select>
+                                <input id="sttick_idle_night_enabled" type="checkbox" title="启用夜阈值" />
+                            </div>
+                        </div>
+                        <div class="sttick-note sttick-field-note">分钟单位建议不小于 5；双阈值时"夜"为切换点（沉默超过后改按夜节奏），建议夜不小于日。</div>
+
+                        <span class="sttick-field-label">触发概率 %</span>
+                        <div class="sttick-field">
+                            <input id="sttick_probability" class="text_pole sttick-num" type="number" min="0" max="100" />
+                        </div>
+                        <div class="sttick-note sttick-field-note">0 = 完全不主动。到达阈值后掷一次，未中则每个检查间隔再掷，最多多等 4 个检查间隔后必发。</div>
+
+                        <span class="sttick-field-label">检查间隔</span>
+                        <div class="sttick-field">
+                            <input id="sttick_check_interval" class="text_pole sttick-num" type="number" min="1" />
+                            <span>分钟</span>
+                        </div>
+                        <div class="sttick-note sttick-field-note">概率未掷中时，每隔这么久再掷一次。</div>
+
+                        <div class="sttick-test-row">
+                            <button id="sttick_test_msg" class="sttick-modal-btn" type="button">发一条测试消息</button>
+                        </div>
+
+                        <hr class="sysHR sttick-grid-hr" />
+
+                        <label class="sttick-row sttick-row-between sttick-grid-full">
+                            <span>启用追加消息</span>
+                            <input type="checkbox" id="sttick_followup_enabled" />
+                        </label>
+                        <div class="sttick-note sttick-field-note">首条发出后用户仍未回复时，按下方间隔继续主动发消息。</div>
+
+                        <span class="sttick-field-label">追加间隔</span>
+                        <div class="sttick-field">
+                            <input id="sttick_followup_value" class="text_pole sttick-num" type="number" min="1" />
+                            <select id="sttick_followup_unit" class="text_pole sttick-unit">
+                                <option value="minutes">分钟</option>
+                                <option value="hours">小时</option>
+                            </select>
+                        </div>
+                        <div class="sttick-note sttick-field-note">从每条主动消息发出时起算。</div>
+
+                        <span class="sttick-field-label">追加次数上限</span>
+                        <div class="sttick-field">
+                            <input id="sttick_followup_max" class="text_pole sttick-num" type="number" min="1" />
+                        </div>
+                        <div class="sttick-note sttick-field-note">发够上限后角色会安静下来，直到你回复才重新开始计时。</div>
+                    </div>
+
+                    <hr class="sysHR" />
+
+                    <!-- 4.3 主动消息提示词 -->
+                    <div class="sttick-sub-title">
+                        <span>日：主动消息提示词</span>
+                        <button class="sttick-icon-btn sttick-prompt-save" title="保存提示词"><i class="fa-solid fa-floppy-disk"></i></button>
+                    </div>
+                    <textarea id="sttick_idle_prompt" class="text_pole sttick-textarea" rows="4"></textarea>
+                    <div class="sttick-note sttick-note-gap">可用 SillyTavern 的任意宏，如 &#123;&#123;user&#125;&#125;，及本扩展的 &#123;&#123;now&#125;&#125;、&#123;&#123;gapTime&#125;&#125;（距最后一条 user 消息过去了多久）。</div>
+
+                    <div class="sttick-sub-title">
+                        <span>夜：主动消息提示词</span>
+                        <button class="sttick-icon-btn sttick-prompt-save" title="保存提示词"><i class="fa-solid fa-floppy-disk"></i></button>
+                    </div>
+                    <textarea id="sttick_idle_night_prompt" class="text_pole sttick-textarea" rows="4"></textarea>
+                    <div class="sttick-note sttick-note-gap">夜阶段首条时使用；只开夜阈值时也使用。</div>
+
+                    <hr class="sysHR" />
+
+                    <!-- 4.4 追加消息提示词 -->
+                    <div class="sttick-sub-title">
+                        <span>追加消息提示词</span>
+                        <button class="sttick-icon-btn sttick-prompt-save" title="保存提示词"><i class="fa-solid fa-floppy-disk"></i></button>
+                    </div>
+                    <textarea id="sttick_followup_prompt" class="text_pole sttick-textarea" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- 5. 纪念日设置 -->
+            <div class="sttick-section inline-drawer">
+                <div class="inline-drawer-toggle sttick-section-title">
+                    <i class="fa-solid fa-heart"></i>纪念日设置
+                    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down-1x"></div>
+                </div>
+                <div class="inline-drawer-content">
+                    <label class="sttick-row sttick-row-between sttick-keep-top">
+                        <span>将提示词保留在对话中</span>
+                        <input type="checkbox" id="sttick_anniv_keep" />
+                    </label>
+                    <div class="sttick-note">开启后，纪念日提示词会作为淡色小字系统消息写入聊天，便于模型理解上下文。</div>
+
+                    <!-- 5.1 纪念日列表 -->
+                    <div class="sttick-anniv-head">
+                        <label class="sttick-row">
+                            <span>纪念日自动消息</span>
+                            <input type="checkbox" id="sttick_anniv_enabled" />
+                        </label>
+                        <button id="sttick_anniv_add" class="sttick-icon-btn" title="新建纪念日"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="sttick-note">到当天会用下方提示词让角色主动提起该纪念日；每年重复，按"月-日"匹配。</div>
+                    <div id="sttick_anniv_list"></div>
+
+                    <hr class="sysHR" />
+
+                    <!-- 5.2 纪念日自定义提示词 -->
+                    <div class="sttick-sub-title">
+                        <span>纪念日提示词</span>
+                        <button class="sttick-icon-btn sttick-prompt-save" title="保存提示词"><i class="fa-solid fa-floppy-disk"></i></button>
+                    </div>
+                    <textarea id="sttick_anniv_prompt" class="text_pole sttick-textarea" rows="4"></textarea>
+                    <div class="sttick-note">可用 SillyTavern 的任意宏，如 &#123;&#123;user&#125;&#125;，及本扩展的 &#123;&#123;now&#125;&#125;、&#123;&#123;gapTime&#125;&#125;、&#123;纪念日&#125;（自动替换为名称与第N年）。</div>
+                </div>
+            </div>
+
+            <!-- 6. 周期提醒 -->
+            <div class="sttick-section inline-drawer">
+                <div class="inline-drawer-toggle sttick-section-title">
+                    <i class="fa-solid fa-gift"></i>周期提醒
+                    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down-1x"></div>
+                </div>
+                <div class="inline-drawer-content">
+                    <label class="sttick-row sttick-row-between">
+                        <span>周期提醒消息</span>
+                        <input type="checkbox" id="sttick_cycle_enabled" />
+                    </label>
+                    <label class="sttick-row sttick-row-between sttick-cycle-gap">
+                        <span>将提示词保留在对话中</span>
+                        <input type="checkbox" id="sttick_cycle_keep" />
+                    </label>
+                    <div class="sttick-note">循环提醒：按基准月日+周期滚动，不补发历史；&#123;名称&#125;=条目名，&#123;天数&#125;=距上一周期基准点的天数（约等于周期长度）。角色范围对纪念日与本板块同样生效。</div>
+
+                    <hr class="sysHR" />
+
+                    <div class="sttick-anniv-head">
+                        <span>周期条目</span>
+                        <button id="sttick_cycle_add" class="sttick-icon-btn" title="新建周期提醒"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div id="sttick_cycle_list"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 配置名称弹窗（新建 / 重命名共用） -->
+    <div id="sttick_modal" class="sttick-modal">
+        <div class="sttick-modal-box">
+            <div class="sttick-modal-title" id="sttick_modal_title">新建配置</div>
+            <input id="sttick_modal_input" class="text_pole" type="text" />
+            <div class="sttick-modal-btns">
+                <button id="sttick_modal_ok" class="sttick-modal-btn" type="button">确认</button>
+                <button id="sttick_modal_cancel" class="sttick-modal-btn" type="button">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 周期提醒提示词弹窗 -->
+    <div id="sttick_cycle_modal" class="sttick-modal">
+        <div class="sttick-modal-box">
+            <div class="sttick-modal-title">周期提醒提示词</div>
+            <textarea id="sttick_cycle_prompt" class="text_pole sttick-textarea" rows="5"></textarea>
+            <div class="sttick-note">可用 &#123;&#123;user&#125;&#125; 等宏及本扩展 &#123;&#123;now&#125;&#125;、&#123;&#123;gapTime&#125;&#125;、&#123;名称&#125;、&#123;天数&#125;。</div>
+            <div class="sttick-modal-btns">
+                <button id="sttick_cycle_prompt_ok" class="sttick-modal-btn" type="button">确定</button>
+                <button id="sttick_cycle_prompt_cancel" class="sttick-modal-btn" type="button">取消</button>
+            </div>
+        </div>
+    </div>
+</div>

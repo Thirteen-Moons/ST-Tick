@@ -1,0 +1,462 @@
+/*
+ * Copyright (c) 2026 Thirteen-Moons
+ * Licensed under AGPL-3.0; see LICENSE for full terms
+ * Derivative works must retain attribution to Thirteen-Moons
+ * v1.1.0
+ */
+
+/* ST-Tick 面板样式：全部跟随酒馆主题变量 */
+
+.sttick-root {
+    color: var(--SmartThemeBodyColor);
+    font-size: var(--mainFontSize);
+}
+
+/* 大板块：跟随主题的底色 + 固定黑渐变叠加（深浅主题下都协调，仿 ST-Echos 的做法） */
+.sttick-root .sttick-section {
+    background-color: var(--SmartThemeBlurTintColor);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12));
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+}
+
+/* 面板底部留白，与其他扩展拉开距离 */
+.sttick-root > .inline-drawer > .inline-drawer-content {
+    padding-bottom: 14px;
+}
+
+/* 大板块标题：加大字号 + 左图标，标题与内容之间留距 */
+.sttick-root .sttick-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: calc(var(--mainFontSize) * 1.15);
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* 只有可折叠的标题才显示手型 */
+.sttick-root .inline-drawer-toggle.sttick-section-title {
+    cursor: pointer;
+}
+
+.sttick-root .sttick-section-title > i:first-child {
+    color: var(--SmartThemeQuoteColor, var(--SmartThemeBodyColor));
+}
+
+.sttick-root .sttick-section-title .inline-drawer-icon {
+    margin-left: auto;
+}
+
+/* 子板块分隔线上下拉开间距 */
+.sttick-root .inline-drawer-content hr.sysHR {
+    margin: 16px 0;
+}
+
+/* 子板块标题 */
+.sttick-root .sttick-sub-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    margin: 10px 0 8px 0;
+}
+
+/* 说明小字：主文本色加透明度，不用灰色 */
+.sttick-root .sttick-note {
+    color: var(--SmartThemeBodyColor);
+    opacity: 0.65;
+    font-size: calc(var(--mainFontSize) * 0.85);
+    margin: 6px 0;
+}
+
+/* 标签内嵌的更小字（如"节日（…）"的括号说明） */
+.sttick-root .sttick-mini {
+    font-size: 0.85em;
+    opacity: 0.65;
+}
+
+.sttick-root .sttick-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+/* 字在左、勾选框在右的行 */
+.sttick-root .sttick-row-between {
+    justify-content: space-between;
+}
+
+.sttick-root .sttick-field-label {
+    align-self: center;
+}
+
+/* 表单栅格：标签列按内容宽度、输入列可收缩到 0，窄窗口下不再横向溢出 */
+.sttick-root .sttick-form-grid {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: start;
+    margin: 8px 0;
+}
+
+.sttick-root .sttick-form-grid > * {
+    min-width: 0;
+}
+
+/* 勾选框在 flex 行里禁止被压缩 */
+.sttick-root .sttick-row input[type='checkbox'] {
+    flex: 0 0 auto;
+}
+
+.sttick-root .sttick-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.sttick-root .sttick-field-note {
+    grid-column: 1 / -1;
+    margin-top: -4px;
+}
+
+/* 测试消息按钮行：与上方"检查间隔"标签左对齐 */
+.sttick-root .sttick-test-row {
+    grid-column: 1 / -1;
+    margin: 4px 0;
+    justify-self: start;
+}
+
+/* 提示词说明与其下分隔线稍微拉开 */
+.sttick-root .sttick-note-gap {
+    margin-bottom: 14px;
+}
+
+/* 纪念日条目列表与其下分隔线拉开 */
+.sttick-root #sttick_anniv_list {
+    margin-bottom: 14px;
+}
+
+/* 表单栅格内的整行元素（分隔线 / 启用追加消息行） */
+.sttick-root .sttick-grid-hr {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.sttick-root .sttick-grid-full {
+    grid-column: 1 / -1;
+}
+
+.sttick-root .sttick-num {
+    width: 80px;
+}
+
+.sttick-root .sttick-unit {
+    width: 76px;
+}
+
+/* 配置管理 */
+.sttick-root .sttick-profile-select {
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.sttick-root .sttick-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.sttick-root .sttick-profile-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 圆角方块图标按钮（保存/新建/删除统一样式） */
+.sttick-root .sttick-icon-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.sttick-root .sttick-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+    background: var(--black30a);
+    color: var(--SmartThemeBodyColor);
+    cursor: pointer;
+}
+
+.sttick-root .sttick-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.sttick-root .sttick-icon-btn:hover {
+    filter: brightness(1.2);
+}
+
+/* 角色范围多选下拉 */
+.sttick-root .sttick-char-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sttick-root .sttick-char-label {
+    flex: 0 0 auto;
+}
+
+.sttick-root .sttick-msd {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.sttick-root .sttick-msd-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sttick-root .sttick-msd-panel {
+    display: none;
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: var(--SmartThemeBlurTintColor);
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+    padding: 6px;
+    backdrop-filter: blur(var(--SmartThemeBlurStrength));
+    -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength));
+}
+
+.sttick-root .sttick-msd-panel.open {
+    display: block;
+}
+
+.sttick-root .sttick-msd-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sttick-root .sttick-msd-item:hover {
+    background: var(--black30a, rgba(0, 0, 0, 0.2));
+}
+
+/* 预览行 */
+.sttick-root .sttick-preview {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px dashed var(--SmartThemeBorderColor);
+    border-radius: 8px;
+    color: var(--SmartThemeBodyColor);
+    opacity: 0.85;
+    word-break: break-all;
+}
+
+/* 提示词输入框 */
+.sttick-root .sttick-textarea {
+    width: 100%;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* 日/夜阈值：标签独占一行，日/夜两行依次在下方 */
+.sttick-root .sttick-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    grid-column: 1 / -1;
+}
+
+.sttick-root .sttick-daynight-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.sttick-root .sttick-daynight-row .sttick-tier-label {
+    flex: 0 0 18px;
+}
+
+.sttick-root .sttick-daynight-row input[type='checkbox'] {
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
+.sttick-root .sttick-keep-top {
+    margin-top: 4px;
+}
+
+.sttick-root .sttick-cycle-gap {
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+/* 周期条目：名称/日期优先占宽，数字与单位收窄；提高特异性防旧 min-width:0 覆盖 */
+.sttick-root .sttick-anniv-item.sttick-cycle-item {
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sttick-root .sttick-anniv-item.sttick-cycle-item input.sttick-anniv-name {
+    flex: 1 1 100px;
+    min-width: 60px;
+}
+
+.sttick-root .sttick-anniv-item.sttick-cycle-item input.sttick-anniv-date {
+    flex: 1 1 64px;
+    min-width: 50px;
+}
+
+.sttick-root .sttick-cycle-item .sttick-num {
+    flex: 0 0 44px;
+    width: 44px;
+}
+
+.sttick-root .sttick-cycle-item .sttick-unit {
+    flex: 0 0 48px;
+    width: 48px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* 保留在对话中的提示词（narrator）淡色小字 */
+.mes.sttick-keep-msg .mes_text {
+    opacity: 0.35;
+    font-size: 0.5em;
+    text-align: center;
+}
+
+/* 纪念日条目 */
+.sttick-root .sttick-anniv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.sttick-root .sttick-anniv-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+.sttick-root .sttick-anniv-item input[type='text'] {
+    min-width: 0;
+}
+
+.sttick-root .sttick-anniv-name {
+    flex: 2;
+}
+
+.sttick-root .sttick-anniv-date {
+    flex: 1.2;
+}
+
+.sttick-root .sttick-anniv-year {
+    flex: 1;
+}
+
+/* 配置名称弹窗（挂到 body，不再受 .sttick-root 作用域限制） */
+.sttick-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.sttick-modal.open {
+    display: flex;
+}
+
+.sttick-modal-box {
+    width: min(420px, 90vw);
+    background: var(--SmartThemeBlurTintColor);
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    backdrop-filter: blur(var(--SmartThemeBlurStrength));
+    -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength));
+}
+
+.sttick-modal-title {
+    font-weight: bold;
+    font-size: calc(var(--mainFontSize) * 1.1);
+}
+
+/* 横排文字按钮（弹窗确认/取消、测试消息），底色同输入框 */
+.sttick-modal-btn {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 6px 20px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+    background: var(--black30a);
+    color: var(--SmartThemeBodyColor);
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.sttick-modal-btn:hover {
+    filter: brightness(1.2);
+}
+
+.sttick-modal-btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* 模态框挂到 body 后，补充原本在 .sttick-root 下的表单/小字样式 */
+.sttick-modal .sttick-textarea {
+    width: 100%;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.sttick-modal .sttick-note {
+    color: var(--SmartThemeBodyColor);
+    opacity: 0.65;
+    font-size: calc(var(--mainFontSize) * 0.85);
+    margin: 6px 0;
+}
